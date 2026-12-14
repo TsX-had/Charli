@@ -1,0 +1,528 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --brand-bg: #050505;
+  --brand-card: #0d0d0d;
+}
+
+.light-theme {
+  --brand-bg: #f8fafc;
+  --brand-card: #ffffff;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", sans-serif;
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-card: var(--brand-card);
+}
+
+/* Base style refinements */
+html, body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  color: #f4f4f5;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), var(--font-sans);
+}
+
+/* Scrollbars for a clean workspace */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e1e1f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom animation extensions */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; border-color: rgba(16, 185, 129, 0.15); box-shadow: 0 0 4px rgba(16, 185, 129, 0.05); }
+  50% { opacity: 0.95; border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 0 12px rgba(16, 185, 129, 0.15); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2.5s infinite ease-in-out;
+}
+
+/* Custom Select Menu Styling Override - Prevent Blue Selection Outlines */
+select {
+  color-scheme: dark;
+  accent-color: #10b981 !important;
+}
+
+select:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+select option {
+  background-color: #09090b !important;
+  color: #f4f4f5 !important;
+}
+
+select option:checked,
+select option:hover,
+select option:focus,
+select option:active,
+option:checked,
+option:hover,
+option:focus,
+option:active {
+  background: #064e3b linear-gradient(0deg, #064e3b 0%, #064e3b 100%) !important;
+  background-color: #064e3b !important;
+  color: #34d399 !important;
+  box-shadow: 0 0 10px #064e3b inset !important;
+}
+
+
+/* ========================================================== */
+/* LIGHT THEME: PURE WHITE/SLATE DESIGNS WITH GREEN BORDERS */
+/* ========================================================== */
+
+.light-theme {
+  color-scheme: light;
+}
+
+/* Ensure background is completely bright slate/white */
+.light-theme html, 
+.light-theme body,
+.light-theme .bg-brand-bg,
+.light-theme .bg-zinc-950,
+.light-theme .bg-[#050505],
+.light-theme .bg-[#070707],
+.light-theme .bg-[#070707]/90,
+.light-theme .bg-black,
+.light-theme .bg-[#030303]/90,
+.light-theme .bg-[#030303],
+.light-theme .bg-zinc-950/80,
+.light-theme .bg-zinc-950/50,
+.light-theme .bg-zinc-950/40,
+.light-theme .bg-zinc-950/20,
+.light-theme .bg-zinc-950/60,
+.light-theme header,
+.light-theme footer,
+.light-theme nav {
+  background-color: #f8fafc !important;
+  background: #f8fafc !important;
+}
+
+/* Bright Cards, Modals and Panels */
+.light-theme .bg-[#0d0d0d],
+.light-theme .bg-[#0a0a0a],
+.light-theme .bg-brand-card,
+.light-theme .bg-zinc-900,
+.light-theme .bg-zinc-900/50,
+.light-theme .bg-zinc-850,
+.light-theme .bg-[#080808]/70,
+.light-theme .bg-zinc-950/85,
+.light-theme .bg-zinc-950/30,
+.light-theme .bg-zinc-900/40,
+.light-theme .bg-slate-900/40,
+.light-theme .bg-brand-bg/35,
+.light-theme modal,
+.light-theme form,
+.light-theme aside,
+.light-theme #task-drawer-container,
+.light-theme #org-dropdown-menu,
+.light-theme #employee-modal > div,
+.light-theme #supabase-config-modal > div,
+.light-theme #task-form-modal > div,
+.light-theme #ai-assistant-modal > div {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+}
+
+/* Elegant Green Lines/Borders */
+.light-theme .border,
+.light-theme .border-b,
+.light-theme .border-t,
+.light-theme .border-l,
+.light-theme .border-r,
+.light-theme .border-zinc-900,
+.light-theme .border-zinc-850,
+.light-theme .border-zinc-800,
+.light-theme .border-zinc-700,
+.light-theme .border-slate-800,
+.light-theme .border-slate-800/80,
+.light-theme .border-slate-800/50,
+.light-theme .border-slate-750,
+.light-theme .border-slate-700,
+.light-theme .border-zinc-900/60,
+.light-theme .border-zinc-800/80,
+.light-theme .border-emerald-500/20,
+.light-theme .border-emerald-500/40,
+.light-theme .border-dashed {
+  border-color: #10b981 !important; /* solid clean emerald */
+  border-width: 1px !important;
+}
+
+/* Subtler grid lines for cleaner look */
+.light-theme .border-zinc-900/60,
+.light-theme .border-slate-800/50,
+.light-theme .border-zinc-800/30 {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Primary Black/Dark Slate Typography */
+.light-theme,
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme h4,
+.light-theme h5,
+.light-theme h6,
+.light-theme p,
+.light-theme span,
+.light-theme input,
+.light-theme select,
+.light-theme textarea,
+.light-theme button,
+.light-theme label,
+.light-theme .text-zinc-100,
+.light-theme .text-zinc-200,
+.light-theme .text-zinc-300,
+.light-theme .text-slate-100,
+.light-theme .text-slate-200,
+.light-theme .text-slate-300,
+.light-theme .text-white {
+  color: #09090b !important;
+}
+
+/* Secondary Typography (Muted Gray/Slate) */
+.light-theme .text-zinc-400,
+.light-theme .text-slate-400 {
+  color: #27272a !important;
+}
+
+.light-theme .text-zinc-500,
+.light-theme .text-slate-500 {
+  color: #52525b !important;
+}
+
+.light-theme .text-zinc-600,
+.light-theme .text-slate-600 {
+  color: #71717a !important;
+}
+
+.light-theme .text-zinc-700,
+.light-theme .text-slate-700 {
+  color: #a1a1aa !important;
+}
+
+/* High Contrast Form Input Overrides */
+.light-theme input,
+.light-theme select,
+.light-theme textarea,
+.light-theme #drawer-task-title,
+.light-theme #drawer-task-desc {
+  background-color: #ffffff !important;
+  color: #09090b !important;
+  border: 1px solid #10b981 !important;
+}
+
+.light-theme input::placeholder,
+.light-theme textarea::placeholder {
+  color: #a1a1aa !important;
+}
+
+.light-theme select option {
+  background-color: #ffffff !important;
+  color: #09090b !important;
+}
+
+/* Force light theme buttons to look clean and distinct */
+.light-theme button:not(.bg-emerald-600):not(.bg-red-600):not(.bg-indigo-600):not(.bg-purple-600):not(.bg-rose-600) {
+  background-color: #ffffff !important;
+  color: #09090b !important;
+  border: 1px solid #10b981 !important;
+}
+
+.light-theme button:not(.bg-emerald-600):not(.bg-red-600):not(.bg-indigo-600):not(.bg-purple-600):not(.bg-rose-600):hover {
+  background-color: #f0fdf4 !important;
+  color: #047857 !important;
+  border-color: #059669 !important;
+}
+
+/* Active tab buttons */
+.light-theme .bg-zinc-900,
+.light-theme .bg-zinc-900.text-emerald-400,
+.light-theme #mobile-column-trigger-todo.bg-zinc-900,
+.light-theme #mobile-column-trigger-in_progress.bg-zinc-900,
+.light-theme #mobile-column-trigger-done.bg-zinc-900,
+.light-theme #view-tab-board.bg-zinc-900,
+.light-theme #view-tab-calendar.bg-zinc-900 {
+  background-color: #e2fbf0 !important;
+  color: #047857 !important;
+  border-color: #10b981 !important;
+}
+
+/* Highlight accent labels */
+.light-theme .text-emerald-400 {
+  color: #059669 !important;
+}
+
+/* ========================================== */
+/* YELLOW & RED INDICATORS FOR LIGHT THEME    */
+/* ========================================== */
+
+/* Crimson Red for Critical Priority */
+.light-theme .bg-rose-950\/20,
+.light-theme [id^="task-card-"] .bg-rose-950\/20 {
+  background-color: #fee2e2 !important;
+  color: #b91c1c !important;
+  border-color: #f87171 !important;
+}
+
+.light-theme .text-rose-400 {
+  color: #b91c1c !important;
+}
+
+.light-theme .bg-rose-500 {
+  background-color: #ef4444 !important;
+}
+
+/* Vibrant Yellow/Amber for Medium Priority */
+.light-theme .bg-amber-950\/20,
+.light-theme [id^="task-card-"] .bg-amber-950\/20 {
+  background-color: #fef3c7 !important;
+  color: #b45309 !important;
+  border-color: #fbbf24 !important;
+}
+
+.light-theme .text-amber-400 {
+  color: #b45309 !important;
+}
+
+.light-theme .bg-amber-500 {
+  background-color: #f59e0b !important;
+}
+
+/* Subdued grey badge for Low Priority in light theme */
+.light-theme .bg-zinc-900,
+.light-theme [id^="task-card-"] .bg-zinc-900 {
+  background-color: #f4f4f5 !important;
+  color: #52525b !important;
+  border-color: #cbd5e1 !important;
+}
+
+/* Geolocation simulator container red/yellow glow in light mode */
+.light-theme #geo-alarm-overlay > div {
+  background-color: #ffffff !important;
+  border: 3px solid #b91c1c !important;
+  box-shadow: 0 10px 25px rgba(185, 28, 28, 0.15) !important;
+}
+
+/* ========================================== */
+/* UNIFIED EMPLOYEE STYLING & COLORS          */
+/* ========================================== */
+
+/* Pending join requests highlight block */
+.light-theme [id^="pending-member-"],
+.light-theme .bg-amber-500\/5 {
+  background-color: #fffbeb !important;
+  border: 1px solid #fbbf24 !important;
+}
+
+/* Staff member list hover rows in modal */
+.light-theme [id^="staff-member-"]:hover {
+  background-color: #f0fdf4 !important;
+}
+
+/* Admin tag badge styling */
+.light-theme .bg-indigo-500\/10 {
+  background-color: #e0e7ff !important;
+  color: #4338ca !important;
+  border-color: #818cf8 !important;
+}
+
+/* Scrollbar styles for light theme */
+.light-theme ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+.light-theme ::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+/* Lock body scrolling when any modal/drawer is open */
+body.modal-open {
+  overflow: hidden !important;
+  touch-action: pan-x;
+}
+
+/* ========================================================== */
+/* MOBILE OPTIMIZATION (TELEGRAM MINI APP) - MAX-WIDTH: 768PX */
+/* STRICTLY ISOLATED FOR SMARTPHONES / MOBILE SCREENS         */
+/* ========================================================== */
+
+@media (max-width: 768px) {
+  /* Lock background page completely when forms/modals are open on mobile */
+  body.modal-open {
+    position: fixed !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden !important;
+  }
+
+  /* 1. DISABLE AUTO-ZOOM ON iOS */
+  /* Setting font-size: 16px on form inputs prevents iOS Safari from auto-zooming on focus */
+  input,
+  select,
+  textarea,
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input[type="date"],
+  input[type="password"],
+  #drawer-task-title,
+  #drawer-task-desc {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+
+  /* 2. VIVID ACTIVE STATE SELECTION HIGHLIGHTING */
+  /* Highlight selected projects, tabs, categories and buttons in signature emerald green */
+  .bg-zinc-900.text-emerald-400,
+  .bg-zinc-800.text-emerald-400,
+  button[data-active="true"],
+  .active-tab,
+  .active-filter-pill {
+    background-color: rgba(16, 185, 129, 0.22) !important;
+    color: #34d399 !important;
+    border: 1px solid rgba(16, 185, 129, 0.6) !important;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.25) !important;
+    font-weight: 700 !important;
+  }
+
+  /* 3. IMPROVED READABILITY & CONTRAST IN DARK THEME */
+  .text-\[8px\],
+  .text-\[9px\] {
+    font-size: 10px !important;
+  }
+
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 12px !important;
+  }
+
+  .text-xs {
+    font-size: 13px !important;
+  }
+
+  /* High contrast for muted labels, captions, and secondary text */
+  .text-zinc-600,
+  .text-slate-600,
+  .text-zinc-500,
+  .text-slate-500 {
+    color: #a1a1aa !important; /* Zinc 400 for high readability */
+  }
+
+  .text-zinc-400,
+  .text-slate-400 {
+    color: #cbd5e1 !important; /* Slate 300 for crisp labels */
+  }
+
+  .text-zinc-300,
+  .text-zinc-200,
+  .text-slate-300,
+  .text-slate-200 {
+    color: #f8fafc !important; /* Pure slate white */
+  }
+
+  /* Form Labels & Placeholders */
+  label,
+  .uppercase.font-mono {
+    color: #e2e8f0 !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.04em !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #94a3b8 !important; /* Brighter slate placeholder */
+    opacity: 1 !important;
+  }
+
+  /* 4. MOBILE UX & TOUCH TARGETS (MIN 44PX) */
+  button,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  /* Compact inline buttons minimum tap area */
+  button.p-1,
+  button.p-1\.5,
+  button.p-2 {
+    min-height: 38px;
+  }
+
+  /* Screen side paddings (12px-16px) for clean edge-to-edge smartphone layout */
+  .container,
+  main,
+  #app-root-container {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  /* Tab bar buttons & filters touch size */
+  [role="tab"],
+  #mobile-column-trigger-todo,
+  #mobile-column-trigger-in_progress,
+  #mobile-column-trigger-done,
+  #view-tab-board,
+  #view-tab-calendar,
+  #view-tab-projects,
+  #view-tab-expenses {
+    min-height: 44px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Modals & Drawers container margins & scrolling */
+  .fixed.inset-0 > div {
+    max-width: calc(100vw - 16px) !important;
+  }
+}
+
